@@ -1,5 +1,5 @@
 import { useReducer, useEffect, useRef, useState } from 'react'
-import { appReducer, initialState, createNode } from './state'
+import { appReducer, initialState, createNode, saveToStorage, clearStorage, serializeLayout } from './state'
 import { clientToSvg } from './utils/geometry'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import { useArrowCreation } from './hooks/useArrowCreation'
@@ -30,6 +30,41 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.setProperty('--app-font-size', state.fontSize + 'px')
   }, [state.fontSize])
+
+  // Auto-save to localStorage on every state change
+  useEffect(() => { saveToStorage(state) }, [state])
+
+  const importRef = useRef(null)
+
+  function handleExport() {
+    const blob = new Blob([serializeLayout(state)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `system-design-${Date.now()}.json`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  function handleImport(e) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result)
+        dispatch({ type: 'IMPORT_STATE', data })
+      } catch { alert('Invalid layout file.') }
+    }
+    reader.readAsText(file)
+    e.target.value = ''   // allow re-importing same file
+  }
+
+  function handleReset() {
+    if (!confirm('Reset the canvas? This will clear all shapes and arrows.')) return
+    clearStorage()
+    dispatch({ type: 'RESET_STATE' })
+  }
 
   function getViewBox() {
     return { x: state.viewBoxOffset.x, y: state.viewBoxOffset.y,
@@ -162,7 +197,11 @@ export default function App() {
         onToggleNotes={() => dispatch({ type: 'SET_NOTES_VISIBLE', visible: !state.notesVisible })}
         drawingStyle={state.drawingStyle}
         onStyleChange={style => dispatch({ type: 'SET_DRAWING_STYLE', drawingStyle: style })}
+        onExport={handleExport}
+        onImport={() => importRef.current?.click()}
+        onReset={handleReset}
       />
+      <input ref={importRef} type="file" accept=".json" style={{ display: 'none' }} onChange={handleImport} />
       <Canvas
         svgRef={svgRef}
         viewBoxOffset={state.viewBoxOffset}

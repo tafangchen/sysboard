@@ -24,7 +24,12 @@ export function createNode(type, x, y) {
   }
 }
 
-export const initialState = {
+const STORAGE_KEY = 'sdt-layout'
+
+// Fields persisted to localStorage / exported to file
+const PERSIST_KEYS = ['nodes', 'edges', 'fontSize', 'drawingStyle', 'notesText', 'notesVisible', 'notesCollapsed', 'notesPosition']
+
+const BASE_STATE = {
   nodes: [],
   edges: [],
   selected: null,
@@ -36,10 +41,33 @@ export const initialState = {
   notesVisible: false,
   notesCollapsed: false,
   notesPosition: { x: typeof window !== 'undefined' ? window.innerWidth - 230 : 800, y: 24 },
-  drawingStyle: 'handwritten',  // 'clean' | 'handwritten'
+  drawingStyle: 'handwritten',
   undoStack: [],
   redoStack: [],
 }
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return {}
+    const saved = JSON.parse(raw)
+    return Object.fromEntries(PERSIST_KEYS.filter(k => k in saved).map(k => [k, saved[k]]))
+  } catch { return {} }
+}
+
+export function serializeLayout(state) {
+  return JSON.stringify({ version: 1, ...Object.fromEntries(PERSIST_KEYS.map(k => [k, state[k]])) }, null, 2)
+}
+
+export function saveToStorage(state) {
+  try { localStorage.setItem(STORAGE_KEY, serializeLayout(state)) } catch {}
+}
+
+export function clearStorage() {
+  try { localStorage.removeItem(STORAGE_KEY) } catch {}
+}
+
+export const initialState = { ...BASE_STATE, ...loadSaved() }
 
 // Actions that mutate diagram state and should be undoable
 const UNDOABLE = new Set([
@@ -123,6 +151,12 @@ function coreReducer(state, action) {
 
     case 'SET_DRAWING_STYLE':
       return { ...state, drawingStyle: action.drawingStyle }
+
+    case 'RESET_STATE':
+      return { ...BASE_STATE }
+
+    case 'IMPORT_STATE':
+      return { ...BASE_STATE, ...Object.fromEntries(PERSIST_KEYS.filter(k => k in action.data).map(k => [k, action.data[k]])) }
 
     case 'MOVE_NODES':
       return {

@@ -1,4 +1,4 @@
-export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, drawingStyle, onStyleChange }) {
+export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, drawingStyle, onStyleChange, onExport, onImport, onReset }) {
   return (
     <div className="top-bar">
       <span className="top-bar__title">⬡ System Design</span>
@@ -26,6 +26,9 @@ export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, draw
         >
           {drawingStyle === 'handwritten' ? '\u270F\uFE0F sketchy' : '\u25AD clean'}
         </button>
+        <button onClick={onExport} title="Export layout">Export</button>
+        <button onClick={onImport} title="Import layout">Import</button>
+        <button onClick={onReset} title="Reset canvas">Reset</button>
       </div>
     </div>
   )
