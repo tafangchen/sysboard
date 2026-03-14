@@ -35,6 +35,12 @@ export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange, 
           patternTransform={`translate(${-x % 20},${-y % 20})`}>
           <circle cx={10} cy={10} r={0.8} fill="#222" />
         </pattern>
+        <marker id="arrowhead" markerWidth={8} markerHeight={8} refX={6} refY={3} orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#666" />
+        </marker>
+        <marker id="arrowhead-selected" markerWidth={8} markerHeight={8} refX={6} refY={3} orient="auto">
+          <path d="M0,0 L0,6 L8,3 z" fill="#4a9eff" />
+        </marker>
       </defs>
       <rect x={x} y={y} width="100%" height="100%" fill="#0d1117" />
       <rect x={x} y={y} width="100%" height="100%" fill="url(#dot-grid)" />

@@ -2,16 +2,21 @@ import { useReducer, useEffect, useRef, useState } from 'react'
 import { appReducer, initialState, createNode } from './state'
 import { clientToSvg } from './utils/geometry'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
+import { useArrowCreation } from './hooks/useArrowCreation'
 import TopBar from './components/TopBar'
 import Canvas from './components/Canvas'
 import Node from './components/Node'
+import Edge from './components/Edge'
+import DraftEdge from './components/DraftEdge'
 import LabelEditor from './components/LabelEditor'
+import EdgeLabelEditor from './components/EdgeLabelEditor'
 
 export default function App() {
   const [state, dispatch] = useReducer(appReducer, initialState)
   const svgRef = useRef(null)
   const canvasSizeRef = useRef({ width: window.innerWidth, height: window.innerHeight - 40 })
   const [editingNodeId, setEditingNodeId] = useState(null)
+  const [editingEdgeId, setEditingEdgeId] = useState(null)
 
   // Apply global font size CSS variable
   useEffect(() => {
@@ -26,11 +31,15 @@ export default function App() {
   // Intercept UI-only actions before forwarding to reducer
   function handleDispatch(action) {
     if (action.type === 'EDIT_NODE_LABEL') { setEditingNodeId(action.id); return }
+    if (action.type === 'EDIT_EDGE_LABEL') { setEditingEdgeId(action.id); return }
     dispatch(action)
   }
 
   // Keyboard shortcuts
   useKeyboardShortcuts(state, dispatch)
+
+  // Arrow creation hook
+  const { onAnchorDragStart } = useArrowCreation(state, dispatch, svgRef, getViewBox)
 
   function onCanvasDoubleClick(e) {
     if (state.pendingNodeType) return  // placement mode handled by onClick
@@ -79,10 +88,25 @@ export default function App() {
         onMouseUp={onCanvasMouseUp}
         onSizeChange={size => { canvasSizeRef.current = size }}
       >
+        {/* Edges (below nodes) */}
+        {state.edges.map(edge => {
+          const from = state.nodes.find(n => n.id === edge.fromNodeId)
+          const to   = state.nodes.find(n => n.id === edge.toNodeId)
+          if (!from || !to) return null
+          return (
+            <Edge key={edge.id} edge={edge} fromNode={from} toNode={to}
+              isSelected={state.selected?.id === edge.id}
+              dispatch={handleDispatch} svgRef={svgRef} viewBox={getViewBox()} />
+          )
+        })}
+        {/* Draft edge */}
+        <DraftEdge draftEdge={state.draftEdge} nodes={state.nodes} />
+        {/* Nodes (above edges) */}
         {state.nodes.map(node => (
           <Node key={node.id} node={node}
             isSelected={state.selected?.id === node.id}
-            dispatch={handleDispatch} svgRef={svgRef} viewBox={getViewBox()} />
+            dispatch={handleDispatch} svgRef={svgRef} viewBox={getViewBox()}
+            onAnchorDragStart={onAnchorDragStart} />
         ))}
       </Canvas>
 
@@ -96,6 +120,24 @@ export default function App() {
               dispatch({ type: 'UPDATE_NODE', id: node.id, patch: { label } })
               setEditingNodeId(null)
             }} />
+        )
+      })()}
+
+      {/* Inline edge label editor (HTML overlay above SVG) */}
+      {editingEdgeId && (() => {
+        const edge = state.edges.find(e => e.id === editingEdgeId)
+        const fromNode = edge && state.nodes.find(n => n.id === edge.fromNodeId)
+        const toNode   = edge && state.nodes.find(n => n.id === edge.toNodeId)
+        if (!edge || !fromNode || !toNode) return null
+        return (
+          <EdgeLabelEditor
+            edge={edge} fromNode={fromNode} toNode={toNode}
+            viewBox={getViewBox()} svgRef={svgRef}
+            onCommit={label => {
+              dispatch({ type: 'UPDATE_EDGE', id: edge.id, patch: { label } })
+              setEditingEdgeId(null)
+            }}
+          />
         )
       })()}
     </div>
