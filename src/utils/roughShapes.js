@@ -10,13 +10,14 @@ const ROUGH_OPTIONS = {
 
 /** Maps fill color to its border highlight color. */
 const BORDERS = {
-  '#1e3a5f': '#4a9eff',
-  '#2d4a1e': '#5cb85c',
-  '#4a1e1e': '#e05c5c',
-  '#3a2d1e': '#e0a050',
-  '#2d1e4a': '#9b59b6',
-  '#2a2a2a': '#888888',
-  '#1a2332': '#4a6080',
+  '#ffffff': '#aaaaaa',
+  '#1e3a5f': '#ffffff',
+  '#2d4a1e': '#ffffff',
+  '#4a1e1e': '#ffffff',
+  '#3a2d1e': '#ffffff',
+  '#2d1e4a': '#ffffff',
+  '#2a2a2a': '#ffffff',
+  '#1a2332': '#ffffff',
 }
 
 export function lightenColor(hex) {

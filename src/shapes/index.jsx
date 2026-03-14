@@ -33,7 +33,7 @@ export function renderShape(node, drawingStyle = 'clean') {
           <g key={id}>
             {renderRoughPaths(paths)}
             <text x={centerX} y={centerY} textAnchor="middle" dominantBaseline="middle"
-              fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
+              fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
               style={{ pointerEvents: 'none', userSelect: 'none' }}>
               {lines.map((line, i) => (
                 <tspan
@@ -52,7 +52,7 @@ export function renderShape(node, drawingStyle = 'clean') {
         <g key={id}>
           <rect x={x} y={y} width={width} height={height} rx={4} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <text x={centerX} y={centerY} textAnchor="middle" dominantBaseline="middle"
-            fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
+            fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
             style={{ pointerEvents: 'none', userSelect: 'none' }}>
             {lines.map((line, i) => (
               <tspan
@@ -83,7 +83,7 @@ export function renderShape(node, drawingStyle = 'clean') {
             {renderRoughPaths(topPaths)}
             {renderRoughPaths(botPaths)}
             <text x={cylCenterX} y={cylCenterY} textAnchor="middle" dominantBaseline="middle"
-              fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
+              fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
               style={{ pointerEvents: 'none', userSelect: 'none' }}>
               {cylLines.map((line, i) => (
                 <tspan
@@ -104,7 +104,7 @@ export function renderShape(node, drawingStyle = 'clean') {
           <ellipse cx={x + rx} cy={y + ry} rx={rx} ry={ry} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <ellipse cx={x + rx} cy={y + height - ry} rx={rx} ry={ry} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <text x={cylCenterX} y={cylCenterY} textAnchor="middle" dominantBaseline="middle"
-            fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
+            fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
             style={{ pointerEvents: 'none', userSelect: 'none' }}>
             {cylLines.map((line, i) => (
               <tspan
@@ -135,7 +135,7 @@ export function renderShape(node, drawingStyle = 'clean') {
               <circle key={i} cx={x + width - 10} cy={y + i * slabH + slabH / 2} r={3} fill="#5cb85c" />
             ))}
             {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
-              <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+              <text x={lx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
                 {lines.map((line, i) => (
                   <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
                 ))}
@@ -153,7 +153,7 @@ export function renderShape(node, drawingStyle = 'clean') {
             <circle key={i} cx={x + width - 10} cy={y + i * slabH + slabH / 2} r={3} fill="#5cb85c" />
           ))}
           {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
-            <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+            <text x={lx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
               {lines.map((line, i) => (
                 <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
               ))}
@@ -179,7 +179,7 @@ export function renderShape(node, drawingStyle = 'clean') {
           <g key={id}>
             {renderRoughPaths(paths)}
             {(() => { const lines = (label || '').split('\n'); return (
-              <text x={cx} y={cy + 5} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+              <text x={cx} y={cy + 5} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
                 {lines.map((line, i) => (
                   <tspan key={i} x={cx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
                 ))}
@@ -192,7 +192,7 @@ export function renderShape(node, drawingStyle = 'clean') {
         <g key={id}>
           <path d={d} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           {(() => { const lines = (label || '').split('\n'); return (
-            <text x={cx} y={cy + 5} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+            <text x={cx} y={cy + 5} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
               {lines.map((line, i) => (
                 <tspan key={i} x={cx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
               ))}
@@ -220,7 +220,7 @@ export function renderShape(node, drawingStyle = 'clean') {
             {/* Base */}
             <rect x={x + (width - baseW) / 2} y={y + monH + standH} width={baseW} height={4} rx={2} fill={lightenColor(color)} />
             {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
-              <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+              <text x={lx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
                 {lines.map((line, i) => (
                   <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
                 ))}
@@ -240,7 +240,7 @@ export function renderShape(node, drawingStyle = 'clean') {
           {/* Base */}
           <rect x={x + (width - baseW) / 2} y={y + monH + standH} width={baseW} height={4} rx={2} fill={lighten(color)} />
           {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
-            <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+            <text x={lx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
               {lines.map((line, i) => (
                 <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
               ))}
@@ -263,7 +263,7 @@ export function renderShape(node, drawingStyle = 'clean') {
             {/* Home button */}
             <circle cx={x + width / 2} cy={y + height - 7} r={4} fill={lightenColor(color)} />
             {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
-              <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+              <text x={lx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
                 {lines.map((line, i) => (
                   <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
                 ))}
@@ -280,7 +280,7 @@ export function renderShape(node, drawingStyle = 'clean') {
           {/* Home button */}
           <circle cx={x + width / 2} cy={y + height - 7} r={4} fill={lighten(color)} />
           {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
-            <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+            <text x={lx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
               {lines.map((line, i) => (
                 <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
               ))}
@@ -304,7 +304,7 @@ export function renderShape(node, drawingStyle = 'clean') {
             {renderRoughPaths(headPaths)}
             {renderRoughPaths(bodyPaths)}
             {(() => { const lines = (label || '').split('\n'); return (
-              <text x={cx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+              <text x={cx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
                 {lines.map((line, i) => (
                   <tspan key={i} x={cx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
                 ))}
@@ -321,7 +321,7 @@ export function renderShape(node, drawingStyle = 'clean') {
             fill={color} stroke={lighten(color)} strokeWidth={1.5}
           />
           {(() => { const lines = (label || '').split('\n'); return (
-            <text x={cx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
+            <text x={cx} y={labelY} textAnchor="middle" fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)">
               {lines.map((line, i) => (
                 <tspan key={i} x={cx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
               ))}
@@ -342,7 +342,7 @@ export function renderShape(node, drawingStyle = 'clean') {
           <g key={id}>
             {renderRoughPaths(paths)}
             <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
-              fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
+              fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
               style={{ pointerEvents: 'none', userSelect: 'none' }}>
               {circLines.map((line, i) => (
                 <tspan
@@ -361,7 +361,7 @@ export function renderShape(node, drawingStyle = 'clean') {
         <g key={id}>
           <circle cx={cx} cy={cy} r={r} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
-            fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
+            fill={textColor(color)} fontSize="var(--app-font-size)" fontFamily="var(--app-font-family)"
             style={{ pointerEvents: 'none', userSelect: 'none' }}>
             {circLines.map((line, i) => (
               <tspan
@@ -380,37 +380,11 @@ export function renderShape(node, drawingStyle = 'clean') {
     case 'note': {
       const lines = (label || '').split('\n')
       const padTop = 12
-      if (isHandwritten) {
-        const paths = roughRectNoFill(x, y, width, height, color, id)
-        return (
-          <g key={id}>
-            {paths.map(p => <path key={p.key} d={p.d} fill="none" stroke={p.stroke} strokeWidth={1.2} strokeDasharray="6 3" />)}
-            <text
-              x={x + 10} y={y + padTop + 4}
-              textAnchor="start"
-              fill="#8899aa"
-              fontSize="var(--app-font-size)"
-              fontFamily="var(--app-font-family)"
-              style={{ pointerEvents: 'none', userSelect: 'none' }}
-            >
-              {lines.map((line, i) => (
-                <tspan key={i} x={x + 10} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
-              ))}
-            </text>
-          </g>
-        )
-      }
+      // Note is always transparent (no border, no fill) in both styles — just text + invisible hit area
       return (
         <g key={id}>
-          {/* Transparent fill, dashed border — fill="transparent" keeps interior click-testable */}
-          <rect
-            x={x} y={y} width={width} height={height} rx={4}
-            fill="transparent"
-            stroke={lighten(color)}
-            strokeWidth={1.2}
-            strokeDasharray="6 3"
-          />
-          {/* Multi-line label — top-left aligned with padding */}
+          {/* Invisible hit area so the note is still clickable/selectable */}
+          <rect x={x} y={y} width={width} height={height} rx={4} fill="transparent" stroke="none" />
           <text
             x={x + 10} y={y + padTop + 4}
             textAnchor="start"
@@ -435,13 +409,20 @@ export function renderShape(node, drawingStyle = 'clean') {
 /** Maps fill color to its border highlight color. */
 function lighten(hex) {
   const BORDERS = {
-    '#1e3a5f': '#4a9eff',
-    '#2d4a1e': '#5cb85c',
-    '#4a1e1e': '#e05c5c',
-    '#3a2d1e': '#e0a050',
-    '#2d1e4a': '#9b59b6',
-    '#2a2a2a': '#888888',
-    '#1a2332': '#4a6080',
+    '#ffffff': '#aaaaaa',
+    '#1e3a5f': '#ffffff',
+    '#2d4a1e': '#ffffff',
+    '#4a1e1e': '#ffffff',
+    '#3a2d1e': '#ffffff',
+    '#2d1e4a': '#ffffff',
+    '#2a2a2a': '#ffffff',
+    '#1a2332': '#ffffff',
   }
-  return BORDERS[hex] ?? '#888888'
+  return BORDERS[hex] ?? '#ffffff'
+}
+
+/** Returns readable text color for a given background fill. */
+function textColor(hex) {
+  const LIGHT_FILLS = new Set(['#ffffff'])
+  return LIGHT_FILLS.has(hex) ? '#1a1a1a' : '#c9d1d9'
 }

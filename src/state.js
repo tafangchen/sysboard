@@ -37,7 +37,7 @@ export const initialState = {
   draftEdge: null,
   pendingNodeType: null,
   viewBoxOffset: { x: 0, y: 0 },
-  fontSize: 14,
+  fontSize: 20,
   notesText: '',
   notesVisible: false,
   notesCollapsed: false,

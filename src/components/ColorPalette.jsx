@@ -1,4 +1,5 @@
 const COLORS = [
+  { value: '#ffffff', border: '#aaaaaa' },
   { value: '#1e3a5f', border: '#4a9eff' },
   { value: '#2d4a1e', border: '#5cb85c' },
   { value: '#4a1e1e', border: '#e05c5c' },

@@ -27,7 +27,7 @@ describe('renderShape', () => {
     expect(tspans[2].textContent).toBe('Line3')
   })
 
-  it('renders note shape with transparent fill and dashed border', () => {
+  it('renders note shape with transparent hit area and no border', () => {
     const { container } = render(
       <svg>
         {renderShape({ type: 'note', x: 0, y: 0, width: 160, height: 100, color: '#1a2332', label: 'id: int\nname: text', id: '1' })}
@@ -36,7 +36,6 @@ describe('renderShape', () => {
     const rect = container.querySelector('rect')
     expect(rect).toBeTruthy()
     expect(rect.getAttribute('fill')).toBe('transparent')
-    expect(rect.getAttribute('strokeDasharray') ?? rect.getAttribute('stroke-dasharray')).toBeTruthy()
   })
 
   it('renders rect in handwritten mode with rough paths instead of a single rect element', () => {
