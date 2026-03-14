@@ -11,7 +11,7 @@ export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange, 
     })
     if (svgRef.current) ro.observe(svgRef.current)
     return () => ro.disconnect()
-  }, [svgRef])
+  }, [svgRef, onSizeChange])
 
   const { x, y } = viewBoxOffset
 
