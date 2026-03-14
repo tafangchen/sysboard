@@ -34,3 +34,30 @@ body { background: var(--bg); color: var(--text); font-family: monospace; overfl
 .top-bar__notes-btn { background: #1e2d40 !important; border-color: var(--accent) !important; color: var(--accent) !important; }
 
 .canvas { flex: 1; display: block; cursor: default; }
+
+.notes-panel {
+  position: fixed; z-index: 50;
+  background: var(--surface); border: 1px solid var(--accent);
+  border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  width: 200px; overflow: hidden; min-width: 160px;
+}
+.notes-panel--collapsed { width: auto; }
+.notes-panel__bar {
+  display: flex; align-items: center; gap: 6px;
+  background: #1a2332; border-bottom: 1px solid var(--border);
+  padding: 5px 8px; cursor: move; user-select: none;
+}
+.notes-panel__drag-handle { color: #444; letter-spacing: 2px; font-size: 13px; }
+.notes-panel__title { color: var(--muted); font-size: 11px; flex: 1; }
+.notes-panel__toggle {
+  width: 16px; height: 16px; border-radius: 3px;
+  background: #222; border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+}
+.notes-panel__textarea {
+  width: 100%; height: 150px; background: transparent;
+  border: none; outline: none; padding: 8px 10px;
+  color: var(--text); font-size: var(--app-font-size);
+  font-family: monospace; resize: none; line-height: 1.6;
+}

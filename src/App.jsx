@@ -11,6 +11,7 @@ import Edge from './components/Edge'
 import DraftEdge from './components/DraftEdge'
 import LabelEditor from './components/LabelEditor'
 import EdgeLabelEditor from './components/EdgeLabelEditor'
+import NotesPanel from './components/NotesPanel'
 
 export default function App() {
   const [state, dispatch] = useReducer(appReducer, initialState)
@@ -152,6 +153,14 @@ export default function App() {
           />
         )
       })()}
+
+      <NotesPanel
+        visible={state.notesVisible}
+        notesCollapsed={state.notesCollapsed}
+        text={state.notesText}
+        position={state.notesPosition}
+        dispatch={dispatch}
+      />
     </div>
   )
 }
