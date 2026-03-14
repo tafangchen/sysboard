@@ -25,7 +25,8 @@ export function useArrowCreation(state, dispatch, svgRef, getViewBox) {
       )
       if (target) {
         const toAnchor = nearestAnchor(target, pt)
-        const edge = { id: crypto.randomUUID(), fromNodeId, fromAnchor, toNodeId: target.id, toAnchor, label: '' }
+        const bidirectional = ev.shiftKey
+        const edge = { id: crypto.randomUUID(), fromNodeId, fromAnchor, toNodeId: target.id, toAnchor, label: '', bidirectional }
         dispatch({ type: 'ADD_EDGE', edge })
       }
     }

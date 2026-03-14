@@ -30,6 +30,7 @@ export default function Edge({ edge, fromNode, toNode, isSelected, dispatch }) {
         stroke={isSelected ? '#4a9eff' : '#666'}
         strokeWidth={1.5}
         markerEnd={isSelected ? "url(#arrowhead-selected)" : "url(#arrowhead)"}
+        markerStart={edge.bidirectional ? (isSelected ? "url(#arrowhead-start-selected)" : "url(#arrowhead-start)") : undefined}
         style={{ pointerEvents: 'none' }}
       />
       {/* Label */}
