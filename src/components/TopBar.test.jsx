@@ -5,7 +5,7 @@ import TopBar from './TopBar'
 describe('TopBar', () => {
   it('renders app title', () => {
     render(<TopBar fontSize={14} onFontSizeChange={() => {}} onToggleNotes={() => {}} />)
-    expect(screen.getByText(/System Design/i)).toBeTruthy()
+    expect(screen.getByText(/Sysboard/i)).toBeTruthy()
   })
 
   it('calls onFontSizeChange with decreased value when A- clicked', () => {
