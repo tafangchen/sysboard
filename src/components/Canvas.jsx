@@ -1,6 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 
-export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange }) {
+export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange, onDoubleClick, onClick, cursor = 'default', onMouseDown, onMouseMove, onMouseUp }) {
   const [size, setSize] = useState({ width: window.innerWidth, height: window.innerHeight - 40 })
 
   useLayoutEffect(() => {
@@ -19,9 +19,15 @@ export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange }
     <svg
       ref={svgRef}
       className="canvas"
+      style={{ cursor }}
       viewBox={`${x} ${y} ${size.width} ${size.height}`}
       width="100%"
       height="100%"
+      onDoubleClick={onDoubleClick}
+      onClick={onClick}
+      onMouseDown={onMouseDown}
+      onMouseMove={onMouseMove}
+      onMouseUp={onMouseUp}
     >
       {/* Dot grid */}
       <defs>
