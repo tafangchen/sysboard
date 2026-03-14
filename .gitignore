@@ -30,3 +30,10 @@ dist-ssr/
 
 # OS files
 .DS_Store
+
+# Tooling / AI
+.agents/
+.claude/
+.superpowers/
+docs/
+skills-lock.json
