@@ -6,6 +6,7 @@ export const NODE_DEFAULTS = {
   computer:   { width: 100, height: 80  },
   phone:      { width: 60,  height: 100 },
   'end-user': { width: 70,  height: 80  },
+  circle:     { width: 80,  height: 80  },
 }
 
 export const DEFAULT_COLOR = '#1e3a5f'

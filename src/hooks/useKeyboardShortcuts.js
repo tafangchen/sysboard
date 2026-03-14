@@ -28,7 +28,7 @@ export function useKeyboardShortcuts(state, dispatch) {
       }
 
       // Placement mode keys (only when no modifier key)
-      const PLACEMENT = { d: 'cylinder', s: 'server', c: 'cloud', m: 'computer', p: 'phone', u: 'end-user' }
+      const PLACEMENT = { d: 'cylinder', s: 'server', c: 'cloud', m: 'computer', p: 'phone', u: 'end-user', o: 'circle' }
       if (PLACEMENT[key] && !e.metaKey && !e.ctrlKey) {
         dispatch({ type: 'SET_PENDING_NODE_TYPE', pendingNodeType: PLACEMENT[key] })
         return
@@ -52,7 +52,7 @@ export function useKeyboardShortcuts(state, dispatch) {
       }
 
       // ⌘D / Ctrl+D — duplicate selected node
-      if ((e.metaKey || e.ctrlKey) && key === 'd' && state.selected?.kind === 'node') {
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && key === 'd' && state.selected?.kind === 'node') {
         e.preventDefault()
         const orig = state.nodes.find(n => n.id === state.selected.id)
         if (orig) {

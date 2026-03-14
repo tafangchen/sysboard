@@ -127,6 +127,22 @@ export function renderShape(node) {
       )
     }
 
+    case 'circle': {
+      const cx = x + width / 2
+      const cy = y + height / 2
+      const r = Math.min(width, height) / 2
+      return (
+        <g key={id}>
+          <circle cx={cx} cy={cy} r={r} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
+          <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
+            fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace"
+            style={{ pointerEvents: 'none', userSelect: 'none' }}>
+            {label}
+          </text>
+        </g>
+      )
+    }
+
     default:
       return null
   }

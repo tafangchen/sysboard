@@ -85,6 +85,7 @@ export default function Node({ node, isSelected, dispatch, svgRef, viewBox, onAn
     <g
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
+      onClick={e => e.stopPropagation()}
     >
       {/* Shape */}
       <g

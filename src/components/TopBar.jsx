@@ -11,9 +11,10 @@ export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes }) {
         <span><b>M</b> pc</span>
         <span><b>P</b> phone</span>
         <span><b>U</b> user</span>
+        <span><b>O</b> circle</span>
         <span className="top-bar__divider">|</span>
-        <span><b>⌘D</b> dup</span>
-        <span><b>Del</b> delete</span>
+        <span><b>⌘⇧D</b> dup</span>
+        <span><b>⌫</b> delete</span>
         <span><b>Space</b> pan</span>
         <span><b>⌘Z</b> undo</span>
         <span><b>⌘⇧Z</b> redo</span>

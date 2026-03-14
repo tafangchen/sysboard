@@ -39,7 +39,7 @@ body { background: var(--bg); color: var(--text); font-family: monospace; overfl
   position: fixed; z-index: 50;
   background: var(--surface); border: 1px solid var(--accent);
   border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-  width: 200px; overflow: hidden; min-width: 160px;
+  width: 200px; overflow: visible; min-width: 160px;
 }
 .notes-panel--collapsed { width: auto; }
 .notes-panel__bar {
@@ -60,4 +60,9 @@ body { background: var(--bg); color: var(--text); font-family: monospace; overfl
   border: none; outline: none; padding: 8px 10px;
   color: var(--text); font-size: var(--app-font-size);
   font-family: monospace; resize: none; line-height: 1.6;
+}
+.notes-panel__resize {
+  position: absolute; bottom: 0; right: 0;
+  width: 14px; height: 14px; cursor: se-resize;
+  background: linear-gradient(135deg, transparent 40%, var(--border) 40%, var(--border) 60%, transparent 60%);
 }
