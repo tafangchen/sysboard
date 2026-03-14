@@ -85,23 +85,25 @@ export function renderShape(node, drawingStyle = 'clean') {
     }
 
     case 'note': {
-      const lines = (label || '').split('\n')
+      const lines = label ? label.split('\n') : []
       const padTop = 12
       return (
         <g key={id}>
-          <rect x={x} y={y} width={width} height={height} rx={4} fill="transparent" stroke="none" />
-          <text
-            x={x + 10} y={y + padTop + 4}
-            textAnchor="start"
-            fill="#8899aa"
-            fontSize="var(--app-font-size)"
-            fontFamily="var(--app-font-family)"
-            style={{ pointerEvents: 'none', userSelect: 'none' }}
-          >
-            {lines.map((line, i) => (
-              <tspan key={i} x={x + 10} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
-            ))}
-          </text>
+          <rect x={x} y={y} width={width} height={height} fill="transparent" stroke="none" />
+          {lines.length > 0 && (
+            <text
+              x={x + 10} y={y + padTop + 4}
+              textAnchor="start"
+              fill="#8899aa"
+              fontSize="var(--app-font-size)"
+              fontFamily="var(--app-font-family)"
+              style={{ pointerEvents: 'none', userSelect: 'none' }}
+            >
+              {lines.map((line, i) => (
+                <tspan key={i} x={x + 10} dy={i === 0 ? 0 : '1.3em'}>{line}</tspan>
+              ))}
+            </text>
+          )}
         </g>
       )
     }

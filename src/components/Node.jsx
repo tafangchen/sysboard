@@ -102,14 +102,14 @@ export default function Node({ node, isSelected, isMultiSelected, dispatch, svgR
 
       {/* Selection outline */}
       {isSelected && (
-        <rect x={x - 2} y={y - 2} width={width + 4} height={height + 4} rx={5}
+        <rect x={x - 2} y={y - 2} width={width + 4} height={height + 4} rx={node.type === 'note' ? 0 : 5}
           fill="none" stroke="#4a9eff" strokeWidth={1.5} strokeDasharray="4 2"
           style={{ pointerEvents: 'none' }} />
       )}
 
       {/* Multi-selection outline */}
       {isMultiSelected && (
-        <rect x={x - 2} y={y - 2} width={width + 4} height={height + 4} rx={5}
+        <rect x={x - 2} y={y - 2} width={width + 4} height={height + 4} rx={node.type === 'note' ? 0 : 5}
           fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth={1.5} strokeDasharray="4 2"
           style={{ pointerEvents: 'none' }} />
       )}
