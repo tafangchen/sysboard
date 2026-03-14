@@ -1,4 +1,4 @@
-export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes }) {
+export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, drawingStyle, onStyleChange }) {
   return (
     <div className="top-bar">
       <span className="top-bar__title">⬡ System Design</span>
@@ -26,6 +26,12 @@ export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes }) {
         <span className="top-bar__fontsize">{fontSize}</span>
         <button onClick={() => onFontSizeChange(fontSize + 1)} disabled={fontSize >= 20}>A+</button>
         <button className="top-bar__notes-btn" onClick={onToggleNotes}>N notes</button>
+        <button
+          onClick={() => onStyleChange(drawingStyle === 'clean' ? 'handwritten' : 'clean')}
+          title="Toggle drawing style"
+        >
+          {drawingStyle === 'handwritten' ? '\u270F\uFE0F sketchy' : '\u25AD clean'}
+        </button>
       </div>
     </div>
   )

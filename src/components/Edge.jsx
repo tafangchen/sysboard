@@ -1,6 +1,6 @@
 import { getAnchorPoints, getEdgePath } from '../utils/geometry'
 
-export default function Edge({ edge, fromNode, toNode, isSelected, dispatch }) {
+export default function Edge({ edge, fromNode, toNode, isSelected, dispatch, drawingStyle }) {
   const fromAnchors = getAnchorPoints(fromNode)
   const toAnchors   = getAnchorPoints(toNode)
   const from = fromAnchors[edge.fromAnchor]
@@ -28,7 +28,9 @@ export default function Edge({ edge, fromNode, toNode, isSelected, dispatch }) {
       <path
         d={d} fill="none"
         stroke={isSelected ? '#4a9eff' : '#666'}
-        strokeWidth={1.5}
+        strokeWidth={drawingStyle === 'handwritten' ? 2 : 1.5}
+        strokeLinecap={drawingStyle === 'handwritten' ? 'round' : undefined}
+        strokeLinejoin={drawingStyle === 'handwritten' ? 'round' : undefined}
         markerEnd={isSelected ? "url(#arrowhead-selected)" : "url(#arrowhead)"}
         markerStart={edge.bidirectional ? (isSelected ? "url(#arrowhead-start-selected)" : "url(#arrowhead-start)") : undefined}
         style={{ pointerEvents: 'none' }}
@@ -40,7 +42,7 @@ export default function Edge({ edge, fromNode, toNode, isSelected, dispatch }) {
           textAnchor="middle"
           fill="#c9d1d9"
           fontSize="var(--app-font-size)"
-          fontFamily="monospace"
+          fontFamily="var(--app-font-family)"
           style={{ pointerEvents: 'none' }}
         >
           {edge.label}

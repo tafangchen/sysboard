@@ -39,6 +39,31 @@ describe('renderShape', () => {
     expect(rect.getAttribute('strokeDasharray') ?? rect.getAttribute('stroke-dasharray')).toBeTruthy()
   })
 
+  it('renders rect in handwritten mode with rough paths instead of a single rect element', () => {
+    const { container } = render(
+      <svg>
+        {renderShape({ type: 'rect', x: 0, y: 0, width: 120, height: 60, color: '#1e3a5f', label: 'Test', id: '1' }, 'handwritten')}
+      </svg>
+    )
+    const g = container.querySelector('g')
+    expect(g).toBeTruthy()
+    // In handwritten mode, shapes are rendered as <path> elements (from rough.js), not <rect>
+    const paths = g.querySelectorAll('path')
+    expect(paths.length).toBeGreaterThanOrEqual(1)
+    // Should NOT have a plain <rect> element inside the shape group
+    const rects = g.querySelectorAll('rect')
+    expect(rects.length).toBe(0)
+  })
+
+  it.each(TYPES)('renders %s in handwritten mode without crashing', (type) => {
+    const { container } = render(
+      <svg>
+        {renderShape({ type, x: 0, y: 0, width: 120, height: 60, color: '#1e3a5f', label: 'Test', id: '1' }, 'handwritten')}
+      </svg>
+    )
+    expect(container.querySelector('svg')).toBeTruthy()
+  })
+
   it('renders empty lines with a space to preserve height', () => {
     const { container } = render(
       <svg>

@@ -38,6 +38,13 @@ describe('appReducer', () => {
     expect(next.selected).toEqual({ kind: 'node', id: 'abc' })
   })
 
+  it('SET_DRAWING_STYLE updates drawingStyle', () => {
+    const next = appReducer(initialState, { type: 'SET_DRAWING_STYLE', drawingStyle: 'handwritten' })
+    expect(next.drawingStyle).toBe('handwritten')
+    const back = appReducer(next, { type: 'SET_DRAWING_STYLE', drawingStyle: 'clean' })
+    expect(back.drawingStyle).toBe('clean')
+  })
+
   it('DELETE_EDGE removes only the edge', () => {
     const edge = { id: 'e1', fromNodeId: 'a', fromAnchor: 'right', toNodeId: 'b', toAnchor: 'left', label: '' }
     const state = { ...initialState, edges: [edge] }
@@ -75,6 +82,11 @@ describe('undo/redo', () => {
     const redone = appReducer(undone, { type: 'REDO' })
     expect(redone.nodes).toHaveLength(1)
     expect(redone.redoStack).toHaveLength(0)
+  })
+
+  it('SET_DRAWING_STYLE is NOT undoable', () => {
+    const next = appReducer(initialState, { type: 'SET_DRAWING_STYLE', drawingStyle: 'handwritten' })
+    expect(next.undoStack).toHaveLength(0)
   })
 
   it('undoStack is capped at 50 entries', () => {

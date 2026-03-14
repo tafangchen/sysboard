@@ -24,6 +24,7 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState([])
   const [selectionRect, setSelectionRect] = useState(null)
   const selectionStartRef = useRef(null)
+  const didSelectionDragRef = useRef(false)
 
   // Apply global font size CSS variable
   useEffect(() => {
@@ -97,6 +98,9 @@ export default function App() {
       dispatch({ type: 'ADD_NODE', node })
       dispatch({ type: 'SET_PENDING_NODE_TYPE', pendingNodeType: null })
       setEditingNodeId(node.id)
+    } else if (didSelectionDragRef.current) {
+      // click fires after mouseup on a drag — don't clear the selection we just made
+      didSelectionDragRef.current = false
     } else {
       dispatch({ type: 'SET_SELECTED', selected: null })
       setSelectedIds([])
@@ -124,7 +128,7 @@ export default function App() {
       const y = Math.min(selectionStartRef.current.y, pt.y)
       const w = Math.abs(pt.x - selectionStartRef.current.x)
       const h = Math.abs(pt.y - selectionStartRef.current.y)
-      if (w > 4 || h > 4) setSelectionRect({ x, y, width: w, height: h })
+      if (w > 4 || h > 4) { setSelectionRect({ x, y, width: w, height: h }); didSelectionDragRef.current = true }
     }
   }
 
@@ -151,11 +155,13 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className={`app ${state.drawingStyle === 'handwritten' ? 'handwritten' : ''}`}>
       <TopBar
         fontSize={state.fontSize}
         onFontSizeChange={size => dispatch({ type: 'SET_FONT_SIZE', fontSize: size })}
         onToggleNotes={() => dispatch({ type: 'SET_NOTES_VISIBLE', visible: !state.notesVisible })}
+        drawingStyle={state.drawingStyle}
+        onStyleChange={style => dispatch({ type: 'SET_DRAWING_STYLE', drawingStyle: style })}
       />
       <Canvas
         svgRef={svgRef}
@@ -176,7 +182,8 @@ export default function App() {
           return (
             <Edge key={edge.id} edge={edge} fromNode={from} toNode={to}
               isSelected={state.selected?.id === edge.id}
-              dispatch={handleDispatch} svgRef={svgRef} viewBox={getViewBox()} />
+              dispatch={handleDispatch} svgRef={svgRef} viewBox={getViewBox()}
+              drawingStyle={state.drawingStyle} />
           )
         })}
         {/* Draft edge */}
@@ -192,6 +199,7 @@ export default function App() {
             onMultiColorSelect={color =>
               dispatch({ type: 'UPDATE_NODES', patches: selectedIds.map(id => ({ id, patch: { color } })) })
             }
+            drawingStyle={state.drawingStyle}
           />
         ))}
         {/* Selection rectangle */}

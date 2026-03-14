@@ -9,7 +9,7 @@ const RESIZE_HANDLES = [
   { id: 'sw', cx: 0,   cy: 1   }, { id: 'w',  cx: 0,   cy: 0.5 },
 ]
 
-export default function Node({ node, isSelected, isMultiSelected, dispatch, svgRef, viewBox, onAnchorDragStart, onGroupDragStart, onMultiColorSelect }) {
+export default function Node({ node, isSelected, isMultiSelected, dispatch, svgRef, viewBox, onAnchorDragStart, onGroupDragStart, onMultiColorSelect, drawingStyle }) {
   const { id, x, y, width, height } = node
   const dragStart = useRef(null)
   const resizeStart = useRef(null)
@@ -97,7 +97,7 @@ export default function Node({ node, isSelected, isMultiSelected, dispatch, svgR
         onDoubleClick={onDoubleClick}
         style={{ cursor: 'move' }}
       >
-        {renderShape(node)}
+        {renderShape(node, drawingStyle)}
       </g>
 
       {/* Selection outline */}

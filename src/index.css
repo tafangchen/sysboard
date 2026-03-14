@@ -2,12 +2,16 @@
 
 :root {
   --app-font-size: 14px;
+  --app-font-family: monospace;
   --bg: #0d1117;
   --surface: #161b22;
   --border: #30363d;
   --text: #c9d1d9;
   --muted: #888;
   --accent: #4a9eff;
+}
+.handwritten {
+  --app-font-family: 'Caveat', cursive;
 }
 
 body { background: var(--bg); color: var(--text); font-family: monospace; overflow: hidden; }

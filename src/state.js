@@ -42,6 +42,7 @@ export const initialState = {
   notesVisible: false,
   notesCollapsed: false,
   notesPosition: { x: typeof window !== 'undefined' ? window.innerWidth - 230 : 800, y: 24 },
+  drawingStyle: 'clean',  // 'clean' | 'handwritten'
   undoStack: [],
   redoStack: [],
 }
@@ -125,6 +126,9 @@ function coreReducer(state, action) {
 
     case 'SET_NOTES_POSITION':
       return { ...state, notesPosition: action.position }
+
+    case 'SET_DRAWING_STYLE':
+      return { ...state, drawingStyle: action.drawingStyle }
 
     case 'MOVE_NODES':
       return {
