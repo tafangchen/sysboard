@@ -1,8 +1,7 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 
-export default function NotesPanel({ visible, notesCollapsed, text, position, dispatch }) {
+export default function NotesPanel({ visible, notesCollapsed, text, position, size, dispatch }) {
   const dragRef = useRef(null)
-  const [panelSize, setPanelSize] = useState({ width: 200, height: 150 })
 
   function onDragHandleMouseDown(e) {
     e.preventDefault()
@@ -26,7 +25,7 @@ export default function NotesPanel({ visible, notesCollapsed, text, position, di
 
   return (
     <div className={`notes-panel ${notesCollapsed ? 'notes-panel--collapsed' : ''}`}
-      style={{ left: position.x, top: position.y, width: panelSize.width, display: visible ? undefined : 'none' }}>
+      style={{ left: position.x, top: position.y, width: size.width, display: visible ? undefined : 'none' }}>
       {/* Title bar */}
       <div className="notes-panel__bar" onMouseDown={onDragHandleMouseDown}>
         <span className="notes-panel__drag-handle">⠿</span>
@@ -44,7 +43,7 @@ export default function NotesPanel({ visible, notesCollapsed, text, position, di
           className="notes-panel__textarea"
           value={text}
           onChange={e => dispatch({ type: 'SET_NOTES_TEXT', text: e.target.value })}
-          style={{ height: panelSize.height }}
+          style={{ height: size.height }}
         />
       )}
       <div
@@ -53,12 +52,12 @@ export default function NotesPanel({ visible, notesCollapsed, text, position, di
           e.preventDefault()
           e.stopPropagation()
           const startX = e.clientX, startY = e.clientY
-          const startW = panelSize.width, startH = panelSize.height
+          const startW = size.width, startH = size.height
           function onMove(ev) {
-            setPanelSize({
+            dispatch({ type: 'SET_NOTES_SIZE', size: {
               width: Math.max(160, startW + ev.clientX - startX),
               height: Math.max(80, startH + ev.clientY - startY),
-            })
+            }})
           }
           function onUp() {
             window.removeEventListener('mousemove', onMove)

@@ -288,6 +288,7 @@ export default function App() {
         notesCollapsed={state.notesCollapsed}
         text={state.notesText}
         position={state.notesPosition}
+        size={state.notesSize}
         dispatch={dispatch}
       />
     </div>

@@ -27,7 +27,7 @@ export function createNode(type, x, y) {
 const STORAGE_KEY = 'sdt-layout'
 
 // Fields persisted to localStorage / exported to file
-const PERSIST_KEYS = ['nodes', 'edges', 'fontSize', 'drawingStyle', 'notesText', 'notesVisible', 'notesCollapsed', 'notesPosition']
+const PERSIST_KEYS = ['nodes', 'edges', 'fontSize', 'drawingStyle', 'notesText', 'notesVisible', 'notesCollapsed', 'notesPosition', 'notesSize']
 
 const BASE_STATE = {
   nodes: [],
@@ -41,6 +41,7 @@ const BASE_STATE = {
   notesVisible: false,
   notesCollapsed: false,
   notesPosition: { x: typeof window !== 'undefined' ? window.innerWidth - 230 : 800, y: 24 },
+  notesSize: { width: 200, height: 150 },
   drawingStyle: 'handwritten',
   undoStack: [],
   redoStack: [],
@@ -148,6 +149,9 @@ function coreReducer(state, action) {
 
     case 'SET_NOTES_POSITION':
       return { ...state, notesPosition: action.position }
+
+    case 'SET_NOTES_SIZE':
+      return { ...state, notesSize: action.size }
 
     case 'SET_DRAWING_STYLE':
       return { ...state, drawingStyle: action.drawingStyle }
