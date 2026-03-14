@@ -10,13 +10,17 @@ export function usePanning(svgRef, dispatch) {
   const spaceDown = useRef(false)
   const panStart = useRef(null)
 
+  function setCursor(cursor) {
+    if (svgRef.current) svgRef.current.style.cursor = cursor
+  }
+
   useEffect(() => {
     function onKeyDown(e) {
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return
       if (e.code === 'Space') {
         e.preventDefault()
         spaceDown.current = true
-        document.body.style.cursor = 'grab'
+        setCursor('grab')
       }
     }
 
@@ -25,7 +29,7 @@ export function usePanning(svgRef, dispatch) {
         spaceDown.current = false
         isPanning.current = false
         panStart.current = null
-        document.body.style.cursor = ''
+        setCursor('')
       }
     }
 
@@ -41,7 +45,7 @@ export function usePanning(svgRef, dispatch) {
     if (spaceDown.current) {
       isPanning.current = true
       panStart.current = { mx: e.clientX, my: e.clientY, ox: viewBoxOffset.x, oy: viewBoxOffset.y }
-      document.body.style.cursor = 'grabbing'
+      setCursor('grabbing')
     }
   }
 
@@ -62,7 +66,7 @@ export function usePanning(svgRef, dispatch) {
     if (isPanning.current) {
       isPanning.current = false
       panStart.current = null
-      if (spaceDown.current) document.body.style.cursor = 'grab'
+      setCursor(spaceDown.current ? 'grab' : '')
     }
   }
 
