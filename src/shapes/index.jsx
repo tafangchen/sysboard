@@ -16,29 +16,52 @@ export function renderShape(node) {
   const labelY = y + height + 14  // label below icon shapes
 
   switch (type) {
-    case 'rect':
+    case 'rect': {
+      const lines = (label || '').split('\n')
+      const centerX = x + width / 2
+      const centerY = y + height / 2
       return (
         <g key={id}>
           <rect x={x} y={y} width={width} height={height} rx={4} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
-          <text x={x + width / 2} y={y + height / 2} textAnchor="middle" dominantBaseline="middle"
+          <text x={centerX} y={centerY} textAnchor="middle" dominantBaseline="middle"
             fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace"
             style={{ pointerEvents: 'none', userSelect: 'none' }}>
-            {label}
+            {lines.map((line, i) => (
+              <tspan
+                key={i}
+                x={centerX}
+                dy={i === 0 ? `${-(lines.length - 1) * 0.65}em` : '1.3em'}
+              >
+                {line || ' '}
+              </tspan>
+            ))}
           </text>
         </g>
       )
+    }
 
     case 'cylinder': {
       const rx = width / 2, ry = Math.min(12, height * 0.2)
+      const cylLines = (label || '').split('\n')
+      const cylCenterX = x + width / 2
+      const cylCenterY = y + height / 2
       return (
         <g key={id}>
           <rect x={x} y={y + ry} width={width} height={height - ry * 2} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <ellipse cx={x + rx} cy={y + ry} rx={rx} ry={ry} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <ellipse cx={x + rx} cy={y + height - ry} rx={rx} ry={ry} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
-          <text x={x + width / 2} y={y + height / 2} textAnchor="middle" dominantBaseline="middle"
+          <text x={cylCenterX} y={cylCenterY} textAnchor="middle" dominantBaseline="middle"
             fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace"
             style={{ pointerEvents: 'none', userSelect: 'none' }}>
-            {label}
+            {cylLines.map((line, i) => (
+              <tspan
+                key={i}
+                x={cylCenterX}
+                dy={i === 0 ? `${-(cylLines.length - 1) * 0.65}em` : '1.3em'}
+              >
+                {line || ' '}
+              </tspan>
+            ))}
           </text>
         </g>
       )
@@ -54,7 +77,13 @@ export function renderShape(node) {
           {[0, 1, 2].map(i => (
             <circle key={i} cx={x + width - 10} cy={y + i * slabH + slabH / 2} r={3} fill="#5cb85c" />
           ))}
-          <text x={x + width / 2} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">{label}</text>
+          {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
+            <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">
+              {lines.map((line, i) => (
+                <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
+              ))}
+            </text>
+          ); })()}
         </g>
       )
     }
@@ -72,7 +101,13 @@ export function renderShape(node) {
       return (
         <g key={id}>
           <path d={d} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
-          <text x={cx} y={cy + 5} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">{label}</text>
+          {(() => { const lines = (label || '').split('\n'); return (
+            <text x={cx} y={cy + 5} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">
+              {lines.map((line, i) => (
+                <tspan key={i} x={cx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
+              ))}
+            </text>
+          ); })()}
         </g>
       )
     }
@@ -91,7 +126,13 @@ export function renderShape(node) {
           <rect x={x + (width - standW) / 2} y={y + monH} width={standW} height={standH} fill={lighten(color)} />
           {/* Base */}
           <rect x={x + (width - baseW) / 2} y={y + monH + standH} width={baseW} height={4} rx={2} fill={lighten(color)} />
-          <text x={x + width / 2} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">{label}</text>
+          {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
+            <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">
+              {lines.map((line, i) => (
+                <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
+              ))}
+            </text>
+          ); })()}
         </g>
       )
     }
@@ -105,7 +146,13 @@ export function renderShape(node) {
           <rect x={x + 4} y={y + 8} width={width - 8} height={height - 22} rx={2} fill="#0d1117" />
           {/* Home button */}
           <circle cx={x + width / 2} cy={y + height - 7} r={4} fill={lighten(color)} />
-          <text x={x + width / 2} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">{label}</text>
+          {(() => { const lines = (label || '').split('\n'); const lx = x + width / 2; return (
+            <text x={lx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">
+              {lines.map((line, i) => (
+                <tspan key={i} x={lx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
+              ))}
+            </text>
+          ); })()}
         </g>
       )
     }
@@ -122,7 +169,13 @@ export function renderShape(node) {
             d={`M${x + 4},${y + height - 4} Q${x + 4},${bodyTop + 10} ${cx},${bodyTop + 10} Q${x + width - 4},${bodyTop + 10} ${x + width - 4},${y + height - 4}`}
             fill={color} stroke={lighten(color)} strokeWidth={1.5}
           />
-          <text x={cx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">{label}</text>
+          {(() => { const lines = (label || '').split('\n'); return (
+            <text x={cx} y={labelY} textAnchor="middle" fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace">
+              {lines.map((line, i) => (
+                <tspan key={i} x={cx} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
+              ))}
+            </text>
+          ); })()}
         </g>
       )
     }
@@ -131,13 +184,22 @@ export function renderShape(node) {
       const cx = x + width / 2
       const cy = y + height / 2
       const r = Math.min(width, height) / 2
+      const circLines = (label || '').split('\n')
       return (
         <g key={id}>
           <circle cx={cx} cy={cy} r={r} fill={color} stroke={lighten(color)} strokeWidth={1.5} />
           <text x={cx} y={cy} textAnchor="middle" dominantBaseline="middle"
             fill="#c9d1d9" fontSize="var(--app-font-size)" fontFamily="monospace"
             style={{ pointerEvents: 'none', userSelect: 'none' }}>
-            {label}
+            {circLines.map((line, i) => (
+              <tspan
+                key={i}
+                x={cx}
+                dy={i === 0 ? `${-(circLines.length - 1) * 0.65}em` : '1.3em'}
+              >
+                {line || ' '}
+              </tspan>
+            ))}
           </text>
         </g>
       )
