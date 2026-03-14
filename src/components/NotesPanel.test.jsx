@@ -19,11 +19,11 @@ describe('NotesPanel', () => {
     expect(screen.queryByRole('textbox')).toBeNull()
   })
 
-  it('does not render when not visible', () => {
+  it('is hidden (display:none) when not visible', () => {
     const { container } = render(
       <NotesPanel visible={false} notesCollapsed={false} text="" position={{ x: 100, y: 100 }}
         dispatch={() => {}} />
     )
-    expect(container.firstChild).toBeNull()
+    expect(container.firstChild.style.display).toBe('none')
   })
 })
