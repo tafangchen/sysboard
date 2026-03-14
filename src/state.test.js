@@ -9,7 +9,7 @@ describe('createNode', () => {
     expect(node.y).toBe(200 - 50  / 2)   // 175
     expect(node.width).toBe(140)
     expect(node.height).toBe(50)
-    expect(node.color).toBe('#1e3a5f')
+    expect(node.color).toBe('#2a2a2a')
     expect(node.label).toBe('')
     expect(typeof node.id).toBe('string')
     expect(node.id.length).toBeGreaterThan(0)

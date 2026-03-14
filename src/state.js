@@ -10,7 +10,7 @@ export const NODE_DEFAULTS = {
   note:       { width: 160, height: 100 },
 }
 
-export const DEFAULT_COLOR = '#1e3a5f'
+export const DEFAULT_COLOR = '#2a2a2a'
 
 const NODE_DEFAULT_COLORS = {
   note: '#1a2332',
