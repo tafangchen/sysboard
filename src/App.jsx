@@ -3,6 +3,7 @@ import { appReducer, initialState, createNode } from './state'
 import { clientToSvg } from './utils/geometry'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import { useArrowCreation } from './hooks/useArrowCreation'
+import { usePanning } from './hooks/usePanning'
 import TopBar from './components/TopBar'
 import Canvas from './components/Canvas'
 import Node from './components/Node'
@@ -41,6 +42,9 @@ export default function App() {
   // Arrow creation hook
   const { onAnchorDragStart } = useArrowCreation(state, dispatch, svgRef, getViewBox)
 
+  // Panning hook
+  const panning = usePanning(svgRef, dispatch)
+
   function onCanvasDoubleClick(e) {
     if (state.pendingNodeType) return  // placement mode handled by onClick
     const vb = getViewBox()
@@ -65,10 +69,18 @@ export default function App() {
     }
   }
 
-  // Pan handlers — logic filled in Task 12
-  function onCanvasMouseDown(e) { /* pan start — Task 12 */ }
-  function onCanvasMouseMove(e) { /* pan move — Task 12 */ }
-  function onCanvasMouseUp(e) { /* pan end — Task 12 */ }
+  // Pan handlers
+  function onCanvasMouseDown(e) {
+    panning.onMouseDown(e, state.viewBoxOffset)
+  }
+
+  function onCanvasMouseMove(e) {
+    panning.onMouseMove(e, canvasSizeRef.current)
+  }
+
+  function onCanvasMouseUp() {
+    panning.onMouseUp()
+  }
 
   return (
     <div className="app">
