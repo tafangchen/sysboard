@@ -1,7 +1,7 @@
 export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, drawingStyle, onStyleChange, onExport, onImport, onReset }) {
   return (
     <div className="top-bar">
-      <span className="top-bar__title">⬡ System Design</span>
+      <span className="top-bar__title">⬡ Sysboard</span>
 
       <div className="top-bar__shortcuts">
         <span><b>dbl-click</b> rect</span>

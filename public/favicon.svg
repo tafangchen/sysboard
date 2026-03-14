@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0.5 L0,5.5 L5.5,3 z" fill="#4a9eff"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="12" fill="#0d1117"/>
+
+  <!-- Top-right node -->
+  <rect x="27" y="8" width="26" height="15" rx="3" fill="#1a2d45" stroke="#4a9eff" stroke-width="1.8"/>
+  <!-- Node inner lines (label hint) -->
+  <line x1="31" y1="13" x2="49" y2="13" stroke="#4a9eff" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+  <line x1="31" y1="17" x2="44" y2="17" stroke="#4a9eff" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- Bottom-left node -->
+  <rect x="11" y="41" width="26" height="15" rx="3" fill="#1a2d45" stroke="#4a9eff" stroke-width="1.8"/>
+  <!-- Node inner lines -->
+  <line x1="15" y1="46" x2="33" y2="46" stroke="#4a9eff" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+  <line x1="15" y1="50" x2="27" y2="50" stroke="#4a9eff" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- S-curve arrow connecting top-right → bottom-left -->
+  <path d="M 40,23 C 40,33 24,31 24,41"
+        fill="none" stroke="#4a9eff" stroke-width="2"
+        stroke-linecap="round" marker-end="url(#arr)"/>
+
+  <!-- Small accent dot at curve midpoint -->
+  <circle cx="32" cy="32" r="2" fill="#4a9eff" opacity="0.6"/>
+</svg>
