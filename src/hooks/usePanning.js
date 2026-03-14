@@ -66,5 +66,5 @@ export function usePanning(svgRef, dispatch) {
     }
   }
 
-  return { onMouseDown, onMouseMove, onMouseUp }
+  return { onMouseDown, onMouseMove, onMouseUp, isSpaceDown: () => spaceDown.current }
 }

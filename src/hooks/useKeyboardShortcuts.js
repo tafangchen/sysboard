@@ -5,7 +5,7 @@ import { useEffect } from 'react'
  * Handles: placement mode keys, escape, delete, duplicate, notes toggle, undo/redo.
  * Does NOT fire when focus is in an input/textarea.
  */
-export function useKeyboardShortcuts(state, dispatch) {
+export function useKeyboardShortcuts(state, dispatch, selectedIds, setSelectedIds) {
   useEffect(() => {
     function onKeyDown(e) {
       // Don't fire shortcuts when typing in an input/textarea
@@ -34,32 +34,50 @@ export function useKeyboardShortcuts(state, dispatch) {
         return
       }
 
-      // Escape: clear placement mode first, then deselect (never both at once)
+      // Escape: clear placement mode first, then multi-selection, then deselect
       if (e.key === 'Escape') {
         if (state.pendingNodeType) {
           dispatch({ type: 'SET_PENDING_NODE_TYPE', pendingNodeType: null })
+        } else if (selectedIds.length > 0) {
+          setSelectedIds([])
         } else {
           dispatch({ type: 'SET_SELECTED', selected: null })
         }
         return
       }
 
-      // Delete / Backspace — remove selected node or edge
-      if ((e.key === 'Delete' || e.key === 'Backspace') && state.selected) {
-        if (state.selected.kind === 'node') dispatch({ type: 'DELETE_NODE', id: state.selected.id })
-        else dispatch({ type: 'DELETE_EDGE', id: state.selected.id })
-        return
+      // Delete / Backspace — remove selected nodes or single node/edge
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        if (selectedIds.length > 0) {
+          dispatch({ type: 'DELETE_NODES', ids: selectedIds })
+          setSelectedIds([])
+          return
+        }
+        if (state.selected) {
+          if (state.selected.kind === 'node') dispatch({ type: 'DELETE_NODE', id: state.selected.id })
+          else dispatch({ type: 'DELETE_EDGE', id: state.selected.id })
+          return
+        }
       }
 
-      // ⌘D / Ctrl+D — duplicate selected node
-      if ((e.metaKey || e.ctrlKey) && e.shiftKey && key === 'd' && state.selected?.kind === 'node') {
+      // ⌘⇧D / Ctrl+Shift+D — duplicate selected nodes or single node
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && key === 'd') {
         e.preventDefault()
-        const orig = state.nodes.find(n => n.id === state.selected.id)
-        if (orig) {
-          const copy = { ...orig, id: crypto.randomUUID(), x: orig.x + 20, y: orig.y + 20 }
-          dispatch({ type: 'ADD_NODE', node: copy })
+        if (selectedIds.length > 0) {
+          const originals = state.nodes.filter(n => selectedIds.includes(n.id))
+          const copies = originals.map(orig => ({ ...orig, id: crypto.randomUUID(), x: orig.x + 20, y: orig.y + 20 }))
+          copies.forEach(copy => dispatch({ type: 'ADD_NODE', node: copy }))
+          setSelectedIds(copies.map(c => c.id))
+          return
         }
-        return
+        if (state.selected?.kind === 'node') {
+          const orig = state.nodes.find(n => n.id === state.selected.id)
+          if (orig) {
+            const copy = { ...orig, id: crypto.randomUUID(), x: orig.x + 20, y: orig.y + 20 }
+            dispatch({ type: 'ADD_NODE', node: copy })
+          }
+          return
+        }
       }
 
       // N — toggle notes panel
@@ -70,5 +88,5 @@ export function useKeyboardShortcuts(state, dispatch) {
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [state.pendingNodeType, state.selected, state.nodes, state.notesVisible, dispatch])
+  }, [state.pendingNodeType, state.selected, state.nodes, state.notesVisible, selectedIds, dispatch])
 }

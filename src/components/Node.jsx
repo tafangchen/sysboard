@@ -9,13 +9,13 @@ const RESIZE_HANDLES = [
   { id: 'sw', cx: 0,   cy: 1   }, { id: 'w',  cx: 0,   cy: 0.5 },
 ]
 
-export default function Node({ node, isSelected, dispatch, svgRef, viewBox, onAnchorDragStart }) {
+export default function Node({ node, isSelected, isMultiSelected, dispatch, svgRef, viewBox, onAnchorDragStart, onGroupDragStart, onMultiColorSelect }) {
   const { id, x, y, width, height } = node
   const dragStart = useRef(null)
   const resizeStart = useRef(null)
   const [hovering, setHovering] = useState(false)
   const anchors = getAnchorPoints(node)
-  const showAnchors = hovering || isSelected
+  const showAnchors = (hovering || isSelected) && !isMultiSelected
 
   // Show color palette above node (flip below if near top)
   const paletteBelow = y - viewBox.y < 40
@@ -27,6 +27,10 @@ export default function Node({ node, isSelected, dispatch, svgRef, viewBox, onAn
   function onBodyMouseDown(e) {
     if (e.button !== 0) return
     e.stopPropagation()
+    if (isMultiSelected && onGroupDragStart) {
+      onGroupDragStart(e, id)
+      return  // keep multi-selection active, don't change selected
+    }
     dispatch({ type: 'SET_SELECTED', selected: { kind: 'node', id } })
     dragStart.current = { mx: e.clientX, my: e.clientY, ox: x, oy: y }
     window.addEventListener('mousemove', onDragMove)
@@ -103,6 +107,13 @@ export default function Node({ node, isSelected, dispatch, svgRef, viewBox, onAn
           style={{ pointerEvents: 'none' }} />
       )}
 
+      {/* Multi-selection outline */}
+      {isMultiSelected && (
+        <rect x={x - 2} y={y - 2} width={width + 4} height={height + 4} rx={5}
+          fill="rgba(74,158,255,0.06)" stroke="#4a9eff" strokeWidth={1.5} strokeDasharray="4 2"
+          style={{ pointerEvents: 'none' }} />
+      )}
+
       {/* Resize handles (shown when selected) */}
       {isSelected && RESIZE_HANDLES.map(h => (
         <rect
@@ -128,13 +139,19 @@ export default function Node({ node, isSelected, dispatch, svgRef, viewBox, onAn
         />
       ))}
 
-      {/* Color palette (shown when selected) */}
-      {isSelected && (
+      {/* Color palette (single selected, or hovering a multi-selected node) */}
+      {(isSelected || (isMultiSelected && hovering)) && (
         <ColorPalette
           nodeX={x} nodeY={y} nodeWidth={width}
           currentColor={node.color}
           flipBelow={paletteBelow}
-          onSelect={color => dispatch({ type: 'UPDATE_NODE', id, patch: { color } })}
+          onSelect={color => {
+            if (isMultiSelected && onMultiColorSelect) {
+              onMultiColorSelect(color)
+            } else {
+              dispatch({ type: 'UPDATE_NODE', id, patch: { color } })
+            }
+          }}
         />
       )}
     </g>

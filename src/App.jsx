@@ -20,6 +20,11 @@ export default function App() {
   const [editingNodeId, setEditingNodeId] = useState(null)
   const [editingEdgeId, setEditingEdgeId] = useState(null)
 
+  // Multi-selection state
+  const [selectedIds, setSelectedIds] = useState([])
+  const [selectionRect, setSelectionRect] = useState(null)
+  const selectionStartRef = useRef(null)
+
   // Apply global font size CSS variable
   useEffect(() => {
     document.documentElement.style.setProperty('--app-font-size', state.fontSize + 'px')
@@ -34,11 +39,13 @@ export default function App() {
   function handleDispatch(action) {
     if (action.type === 'EDIT_NODE_LABEL') { setEditingNodeId(action.id); return }
     if (action.type === 'EDIT_EDGE_LABEL') { setEditingEdgeId(action.id); return }
+    // Clicking a single node clears multi-selection
+    if (action.type === 'SET_SELECTED') setSelectedIds([])
     dispatch(action)
   }
 
   // Keyboard shortcuts
-  useKeyboardShortcuts(state, dispatch)
+  useKeyboardShortcuts(state, dispatch, selectedIds, setSelectedIds)
 
   // Arrow creation hook
   const { onAnchorDragStart } = useArrowCreation(state, dispatch, svgRef, getViewBox)
@@ -46,41 +53,101 @@ export default function App() {
   // Panning hook
   const panning = usePanning(svgRef, dispatch)
 
+  // Group drag — moves all nodes in selectedIds together
+  function onGroupDragStart(e, nodeId) {
+    if (e.button !== 0) return
+    const vb = getViewBox()
+    const startX = e.clientX, startY = e.clientY
+    const startPositions = state.nodes
+      .filter(n => selectedIds.includes(n.id))
+      .map(n => ({ id: n.id, ox: n.x, oy: n.y }))
+
+    function onMove(ev) {
+      if (!svgRef.current) return
+      const rect = svgRef.current.getBoundingClientRect()
+      const scaleX = vb.width / rect.width
+      const scaleY = vb.height / rect.height
+      const dx = (ev.clientX - startX) * scaleX
+      const dy = (ev.clientY - startY) * scaleY
+      dispatch({
+        type: 'MOVE_NODES',
+        patches: startPositions.map(p => ({ id: p.id, x: p.ox + dx, y: p.oy + dy })),
+      })
+    }
+
+    function onUp() { window.removeEventListener('mousemove', onMove) }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp, { once: true })
+  }
+
   function onCanvasDoubleClick(e) {
-    if (state.pendingNodeType) return  // placement mode handled by onClick
+    if (state.pendingNodeType) return
     const vb = getViewBox()
     const pt = clientToSvg(e.clientX, e.clientY, svgRef.current.getBoundingClientRect(), vb)
     const node = createNode('rect', pt.x, pt.y)
     dispatch({ type: 'ADD_NODE', node })
-    setEditingNodeId(node.id)  // immediately open label editor
+    setEditingNodeId(node.id)
   }
 
   function onCanvasClick(e) {
     if (state.pendingNodeType) {
-      // Place shape
       const vb = getViewBox()
       const pt = clientToSvg(e.clientX, e.clientY, svgRef.current.getBoundingClientRect(), vb)
       const node = createNode(state.pendingNodeType, pt.x, pt.y)
       dispatch({ type: 'ADD_NODE', node })
       dispatch({ type: 'SET_PENDING_NODE_TYPE', pendingNodeType: null })
-      setEditingNodeId(node.id)  // immediately open label editor
+      setEditingNodeId(node.id)
     } else {
-      // Deselect
       dispatch({ type: 'SET_SELECTED', selected: null })
+      setSelectedIds([])
     }
   }
 
-  // Pan handlers
   function onCanvasMouseDown(e) {
+    if (e.button !== 0) return
     panning.onMouseDown(e, state.viewBoxOffset)
+    // Start selection rect only when not panning and not in placement mode
+    if (!panning.isSpaceDown() && !state.pendingNodeType) {
+      const vb = getViewBox()
+      const pt = clientToSvg(e.clientX, e.clientY, svgRef.current.getBoundingClientRect(), vb)
+      selectionStartRef.current = pt
+      setSelectionRect(null)
+    }
   }
 
   function onCanvasMouseMove(e) {
     panning.onMouseMove(e, canvasSizeRef.current)
+    if (selectionStartRef.current) {
+      const vb = getViewBox()
+      const pt = clientToSvg(e.clientX, e.clientY, svgRef.current.getBoundingClientRect(), vb)
+      const x = Math.min(selectionStartRef.current.x, pt.x)
+      const y = Math.min(selectionStartRef.current.y, pt.y)
+      const w = Math.abs(pt.x - selectionStartRef.current.x)
+      const h = Math.abs(pt.y - selectionStartRef.current.y)
+      if (w > 4 || h > 4) setSelectionRect({ x, y, width: w, height: h })
+    }
   }
 
-  function onCanvasMouseUp() {
+  function onCanvasMouseUp(e) {
     panning.onMouseUp()
+    if (selectionStartRef.current) {
+      if (selectionRect) {
+        const ids = state.nodes
+          .filter(n =>
+            n.x < selectionRect.x + selectionRect.width &&
+            n.x + n.width > selectionRect.x &&
+            n.y < selectionRect.y + selectionRect.height &&
+            n.y + n.height > selectionRect.y
+          )
+          .map(n => n.id)
+        if (ids.length > 0) {
+          setSelectedIds(ids)
+          dispatch({ type: 'SET_SELECTED', selected: null })
+        }
+      }
+      selectionStartRef.current = null
+      setSelectionRect(null)
+    }
   }
 
   return (
@@ -118,12 +185,27 @@ export default function App() {
         {state.nodes.map(node => (
           <Node key={node.id} node={node}
             isSelected={state.selected?.id === node.id}
+            isMultiSelected={selectedIds.includes(node.id)}
             dispatch={handleDispatch} svgRef={svgRef} viewBox={getViewBox()}
-            onAnchorDragStart={onAnchorDragStart} />
+            onAnchorDragStart={onAnchorDragStart}
+            onGroupDragStart={selectedIds.length > 1 ? onGroupDragStart : undefined}
+            onMultiColorSelect={color =>
+              dispatch({ type: 'UPDATE_NODES', patches: selectedIds.map(id => ({ id, patch: { color } })) })
+            }
+          />
         ))}
+        {/* Selection rectangle */}
+        {selectionRect && selectionRect.width > 4 && selectionRect.height > 4 && (
+          <rect
+            x={selectionRect.x} y={selectionRect.y}
+            width={selectionRect.width} height={selectionRect.height}
+            fill="rgba(74,158,255,0.08)" stroke="#4a9eff" strokeWidth={1}
+            strokeDasharray="4 2" style={{ pointerEvents: 'none' }}
+          />
+        )}
       </Canvas>
 
-      {/* Inline label editor (HTML overlay above SVG) */}
+      {/* Inline label editor */}
       {editingNodeId && (() => {
         const node = state.nodes.find(n => n.id === editingNodeId)
         if (!node) return null
@@ -136,7 +218,7 @@ export default function App() {
         )
       })()}
 
-      {/* Inline edge label editor (HTML overlay above SVG) */}
+      {/* Inline edge label editor */}
       {editingEdgeId && (() => {
         const edge = state.edges.find(e => e.id === editingEdgeId)
         const fromNode = edge && state.nodes.find(n => n.id === edge.fromNodeId)

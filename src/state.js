@@ -45,6 +45,7 @@ export const initialState = {
 const UNDOABLE = new Set([
   'ADD_NODE', 'UPDATE_NODE', 'DELETE_NODE',
   'ADD_EDGE', 'UPDATE_EDGE', 'DELETE_EDGE',
+  'MOVE_NODES', 'DELETE_NODES', 'UPDATE_NODES',
 ])
 
 // Returns the restorable portion of state (without the undo/redo stacks themselves)
@@ -119,6 +120,31 @@ function coreReducer(state, action) {
 
     case 'SET_NOTES_POSITION':
       return { ...state, notesPosition: action.position }
+
+    case 'MOVE_NODES':
+      return {
+        ...state,
+        nodes: state.nodes.map(n => {
+          const patch = action.patches.find(p => p.id === n.id)
+          return patch ? { ...n, x: patch.x, y: patch.y } : n
+        }),
+      }
+
+    case 'DELETE_NODES':
+      return {
+        ...state,
+        nodes: state.nodes.filter(n => !action.ids.includes(n.id)),
+        edges: state.edges.filter(e => !action.ids.includes(e.fromNodeId) && !action.ids.includes(e.toNodeId)),
+      }
+
+    case 'UPDATE_NODES':
+      return {
+        ...state,
+        nodes: state.nodes.map(n => {
+          const p = action.patches.find(p => p.id === n.id)
+          return p ? { ...n, ...p.patch } : n
+        }),
+      }
 
     default:
       return state
