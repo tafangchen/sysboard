@@ -1,7 +1,8 @@
 export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, drawingStyle, onStyleChange, onExport, onImport, onReset }) {
   return (
     <div className="top-bar">
-      <span className="top-bar__title">⬡ Sysboard</span>
+      <img src="/favicon.svg" alt="" width={22} height={22} style={{ borderRadius: 5, flexShrink: 0 }} />
+      <span className="top-bar__title">Sysboard</span>
 
       <div className="top-bar__shortcuts">
         <span><b>dbl-click</b> rect</span>
