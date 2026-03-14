@@ -42,7 +42,7 @@ export const initialState = {
   notesVisible: false,
   notesCollapsed: false,
   notesPosition: { x: typeof window !== 'undefined' ? window.innerWidth - 230 : 800, y: 24 },
-  drawingStyle: 'clean',  // 'clean' | 'handwritten'
+  drawingStyle: 'handwritten',  // 'clean' | 'handwritten'
   undoStack: [],
   redoStack: [],
 }

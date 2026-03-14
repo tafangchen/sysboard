@@ -11,7 +11,7 @@
   --accent: #4a9eff;
 }
 .handwritten {
-  --app-font-family: 'Caveat', cursive;
+  --app-font-family: 'Patrick Hand', sans-serif;
 }
 
 body { background: var(--bg); color: var(--text); font-family: monospace; overflow: hidden; }
