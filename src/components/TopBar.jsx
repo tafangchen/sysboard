@@ -12,6 +12,7 @@ export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes }) {
         <span><b>P</b> phone</span>
         <span><b>U</b> user</span>
         <span><b>O</b> circle</span>
+        <span><b>T</b> note</span>
         <span className="top-bar__divider">|</span>
         <span><b>⌘⇧D</b> dup</span>
         <span><b>⌫</b> delete</span>

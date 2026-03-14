@@ -205,6 +205,36 @@ export function renderShape(node) {
       )
     }
 
+    case 'note': {
+      const lines = (label || '').split('\n')
+      const padTop = 12
+      return (
+        <g key={id}>
+          {/* Transparent fill, dashed border */}
+          <rect
+            x={x} y={y} width={width} height={height} rx={4}
+            fill="none"
+            stroke={lighten(color)}
+            strokeWidth={1.2}
+            strokeDasharray="6 3"
+          />
+          {/* Multi-line label — top-left aligned with padding */}
+          <text
+            x={x + 10} y={y + padTop + 4}
+            textAnchor="start"
+            fill="#8899aa"
+            fontSize="var(--app-font-size)"
+            fontFamily="monospace"
+            style={{ pointerEvents: 'none', userSelect: 'none' }}
+          >
+            {lines.map((line, i) => (
+              <tspan key={i} x={x + 10} dy={i === 0 ? 0 : '1.3em'}>{line || ' '}</tspan>
+            ))}
+          </text>
+        </g>
+      )
+    }
+
     default:
       return null
   }
@@ -219,6 +249,7 @@ function lighten(hex) {
     '#3a2d1e': '#e0a050',
     '#2d1e4a': '#9b59b6',
     '#2a2a2a': '#888888',
+    '#1a2332': '#4a6080',
   }
   return BORDERS[hex] ?? '#888888'
 }

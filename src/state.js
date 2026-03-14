@@ -7,9 +7,14 @@ export const NODE_DEFAULTS = {
   phone:      { width: 60,  height: 100 },
   'end-user': { width: 70,  height: 80  },
   circle:     { width: 80,  height: 80  },
+  note:       { width: 160, height: 100 },
 }
 
 export const DEFAULT_COLOR = '#1e3a5f'
+
+const NODE_DEFAULT_COLORS = {
+  note: '#1a2332',
+}
 
 export function createNode(type, x, y) {
   const { width, height } = NODE_DEFAULTS[type] ?? { width: 120, height: 60 }
@@ -20,7 +25,7 @@ export function createNode(type, x, y) {
     y: y - height / 2,
     width,
     height,
-    color: DEFAULT_COLOR,
+    color: NODE_DEFAULT_COLORS[type] ?? DEFAULT_COLOR,
     label: '',
   }
 }

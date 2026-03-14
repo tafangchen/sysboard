@@ -2,7 +2,7 @@ import { render } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { renderShape } from './index'
 
-const TYPES = ['rect', 'cylinder', 'server', 'cloud', 'computer', 'phone', 'end-user', 'circle']
+const TYPES = ['rect', 'cylinder', 'server', 'cloud', 'computer', 'phone', 'end-user', 'circle', 'note']
 
 describe('renderShape', () => {
   it.each(TYPES)('renders %s without crashing', (type) => {
@@ -25,6 +25,18 @@ describe('renderShape', () => {
     expect(tspans[0].textContent).toBe('Line1')
     expect(tspans[1].textContent).toBe('Line2')
     expect(tspans[2].textContent).toBe('Line3')
+  })
+
+  it('renders note shape with transparent fill and dashed border', () => {
+    const { container } = render(
+      <svg>
+        {renderShape({ type: 'note', x: 0, y: 0, width: 160, height: 100, color: '#1a2332', label: 'id: int\nname: text', id: '1' })}
+      </svg>
+    )
+    const rect = container.querySelector('rect')
+    expect(rect).toBeTruthy()
+    expect(rect.getAttribute('fill')).toBe('none')
+    expect(rect.getAttribute('strokeDasharray') ?? rect.getAttribute('stroke-dasharray')).toBeTruthy()
   })
 
   it('renders empty lines with a space to preserve height', () => {
