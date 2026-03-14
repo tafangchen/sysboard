@@ -1,0 +1,40 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+
+const CANVAS_WIDTH = 4000
+const CANVAS_HEIGHT = 3000
+
+export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange }) {
+  const [size, setSize] = useState({ width: window.innerWidth, height: window.innerHeight - 40 })
+
+  useLayoutEffect(() => {
+    const ro = new ResizeObserver(entries => {
+      const { width, height } = entries[0].contentRect
+      setSize({ width, height })
+      if (onSizeChange) onSizeChange({ width, height })
+    })
+    if (svgRef.current) ro.observe(svgRef.current)
+    return () => ro.disconnect()
+  }, [svgRef])
+
+  const { x, y } = viewBoxOffset
+
+  return (
+    <svg
+      ref={svgRef}
+      className="canvas"
+      viewBox={`${x} ${y} ${size.width} ${size.height}`}
+      width="100%"
+      height="100%"
+    >
+      {/* Dot grid */}
+      <defs>
+        <pattern id="dot-grid" width={20} height={20} patternUnits="userSpaceOnUse"
+          patternTransform={`translate(${-x % 20},${-y % 20})`}>
+          <circle cx={10} cy={10} r={0.8} fill="#222" />
+        </pattern>
+      </defs>
+      <rect x={x} y={y} width="100%" height="100%" fill="url(#dot-grid)" />
+      {children}
+    </svg>
+  )
+}

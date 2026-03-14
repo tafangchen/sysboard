@@ -1,17 +1,36 @@
-*, *::before, *::after {
-  box-sizing: border-box;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --app-font-size: 14px;
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --muted: #888;
+  --accent: #4a9eff;
 }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
-    Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+body { background: var(--bg); color: var(--text); font-family: monospace; overflow: hidden; }
 
-#root {
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+.app { display: flex; flex-direction: column; height: 100vh; }
+
+.top-bar {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 6px 14px; height: 40px; flex-shrink: 0;
+  font-size: 11px;
 }
+.top-bar__title { font-size: 13px; font-weight: 600; margin-right: 8px; color: var(--text); }
+.top-bar__shortcuts { display: flex; gap: 12px; flex: 1; color: var(--muted); }
+.top-bar__shortcuts b { color: #aaa; }
+.top-bar__divider { color: #333; }
+.top-bar__controls { display: flex; align-items: center; gap: 6px; }
+.top-bar__controls button {
+  background: #222; border: 1px solid var(--border); border-radius: 4px;
+  color: #aaa; cursor: pointer; padding: 2px 7px; font-family: monospace; font-size: 11px;
+}
+.top-bar__controls button:disabled { opacity: 0.4; cursor: default; }
+.top-bar__fontsize { color: var(--muted); min-width: 24px; text-align: center; }
+.top-bar__notes-btn { background: #1e2d40 !important; border-color: var(--accent) !important; color: var(--accent) !important; }
+
+.canvas { flex: 1; display: block; cursor: default; }
