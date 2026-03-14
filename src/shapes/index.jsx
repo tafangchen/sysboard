@@ -402,10 +402,10 @@ export function renderShape(node, drawingStyle = 'clean') {
       }
       return (
         <g key={id}>
-          {/* Transparent fill, dashed border */}
+          {/* Transparent fill, dashed border — fill="transparent" keeps interior click-testable */}
           <rect
             x={x} y={y} width={width} height={height} rx={4}
-            fill="none"
+            fill="transparent"
             stroke={lighten(color)}
             strokeWidth={1.2}
             strokeDasharray="6 3"

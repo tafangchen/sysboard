@@ -80,6 +80,27 @@ export function useKeyboardShortcuts(state, dispatch, selectedIds, setSelectedId
         }
       }
 
+      // Arrow keys — move selected node(s); 2px per press, 10px with Shift
+      if (['arrowleft','arrowright','arrowup','arrowdown'].includes(key)) {
+        const step = e.shiftKey ? 10 : 2
+        const dx = key === 'arrowleft' ? -step : key === 'arrowright' ? step : 0
+        const dy = key === 'arrowup'   ? -step : key === 'arrowdown'  ? step : 0
+        if (selectedIds.length > 0) {
+          e.preventDefault()
+          dispatch({
+            type: 'MOVE_NODES',
+            patches: state.nodes.filter(n => selectedIds.includes(n.id)).map(n => ({ id: n.id, x: n.x + dx, y: n.y + dy })),
+          })
+          return
+        }
+        if (state.selected?.kind === 'node') {
+          e.preventDefault()
+          const node = state.nodes.find(n => n.id === state.selected.id)
+          if (node) dispatch({ type: 'UPDATE_NODE', id: node.id, patch: { x: node.x + dx, y: node.y + dy } })
+          return
+        }
+      }
+
       // N — toggle notes panel
       if (key === 'n') {
         dispatch({ type: 'SET_NOTES_VISIBLE', visible: !state.notesVisible })
@@ -88,5 +109,5 @@ export function useKeyboardShortcuts(state, dispatch, selectedIds, setSelectedId
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [state.pendingNodeType, state.selected, state.nodes, state.notesVisible, selectedIds, dispatch])
+  }, [state.pendingNodeType, state.selected, state.nodes, state.notesVisible, selectedIds, setSelectedIds, dispatch])
 }

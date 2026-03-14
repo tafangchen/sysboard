@@ -35,7 +35,7 @@ describe('renderShape', () => {
     )
     const rect = container.querySelector('rect')
     expect(rect).toBeTruthy()
-    expect(rect.getAttribute('fill')).toBe('none')
+    expect(rect.getAttribute('fill')).toBe('transparent')
     expect(rect.getAttribute('strokeDasharray') ?? rect.getAttribute('stroke-dasharray')).toBeTruthy()
   })
 
