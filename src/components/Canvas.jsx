@@ -1,7 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-
-const CANVAS_WIDTH = 4000
-const CANVAS_HEIGHT = 3000
+import { useLayoutEffect, useState } from 'react'
 
 export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange }) {
   const [size, setSize] = useState({ width: window.innerWidth, height: window.innerHeight - 40 })
@@ -33,6 +30,7 @@ export default function Canvas({ viewBoxOffset, children, svgRef, onSizeChange }
           <circle cx={10} cy={10} r={0.8} fill="#222" />
         </pattern>
       </defs>
+      <rect x={x} y={y} width="100%" height="100%" fill="#0d1117" />
       <rect x={x} y={y} width="100%" height="100%" fill="url(#dot-grid)" />
       {children}
     </svg>
