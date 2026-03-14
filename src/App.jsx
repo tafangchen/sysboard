@@ -1,6 +1,7 @@
 import { useReducer, useEffect, useRef, useState } from 'react'
 import { appReducer, initialState, createNode } from './state'
 import { clientToSvg } from './utils/geometry'
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
 import TopBar from './components/TopBar'
 import Canvas from './components/Canvas'
 import Node from './components/Node'
@@ -28,8 +29,8 @@ export default function App() {
     dispatch(action)
   }
 
-  // Keyboard shortcuts placeholder (see Task 8 for full implementation)
-  useEffect(() => { /* added in Task 8 */ }, [])
+  // Keyboard shortcuts
+  useKeyboardShortcuts(state, dispatch)
 
   function onCanvasDoubleClick(e) {
     if (state.pendingNodeType) return  // placement mode handled by onClick
@@ -55,6 +56,11 @@ export default function App() {
     }
   }
 
+  // Pan handlers — logic filled in Task 12
+  function onCanvasMouseDown(e) { /* pan start — Task 12 */ }
+  function onCanvasMouseMove(e) { /* pan move — Task 12 */ }
+  function onCanvasMouseUp(e) { /* pan end — Task 12 */ }
+
   return (
     <div className="app">
       <TopBar
@@ -67,6 +73,10 @@ export default function App() {
         viewBoxOffset={state.viewBoxOffset}
         onDoubleClick={onCanvasDoubleClick}
         onClick={onCanvasClick}
+        cursor={state.pendingNodeType ? 'crosshair' : 'default'}
+        onMouseDown={onCanvasMouseDown}
+        onMouseMove={onCanvasMouseMove}
+        onMouseUp={onCanvasMouseUp}
         onSizeChange={size => { canvasSizeRef.current = size }}
       >
         {state.nodes.map(node => (
