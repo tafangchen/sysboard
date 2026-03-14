@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react'
 
 export default function NotesPanel({ visible, notesCollapsed, text, position, dispatch }) {
-  if (!visible) return null
-
   const dragRef = useRef(null)
   const [panelSize, setPanelSize] = useState({ width: 200, height: 150 })
 
@@ -28,7 +26,7 @@ export default function NotesPanel({ visible, notesCollapsed, text, position, di
 
   return (
     <div className={`notes-panel ${notesCollapsed ? 'notes-panel--collapsed' : ''}`}
-      style={{ left: position.x, top: position.y, width: panelSize.width }}>
+      style={{ left: position.x, top: position.y, width: panelSize.width, display: visible ? undefined : 'none' }}>
       {/* Title bar */}
       <div className="notes-panel__bar" onMouseDown={onDragHandleMouseDown}>
         <span className="notes-panel__drag-handle">⠿</span>
