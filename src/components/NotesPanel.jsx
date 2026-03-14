@@ -46,7 +46,6 @@ export default function NotesPanel({ visible, notesCollapsed, text, position, di
           className="notes-panel__textarea"
           value={text}
           onChange={e => dispatch({ type: 'SET_NOTES_TEXT', text: e.target.value })}
-          placeholder="Requirements, NFRs, estimates..."
           style={{ height: panelSize.height }}
         />
       )}
