@@ -2,7 +2,7 @@ import { render } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import { renderShape } from './index'
 
-const TYPES = ['rect', 'cylinder', 'server', 'cloud', 'computer', 'phone', 'end-user', 'circle', 'note']
+const TYPES = ['rect', 'circle', 'note']
 
 describe('renderShape', () => {
   it.each(TYPES)('renders %s without crashing', (type) => {

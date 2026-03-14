@@ -28,7 +28,7 @@ export function useKeyboardShortcuts(state, dispatch, selectedIds, setSelectedId
       }
 
       // Placement mode keys (only when no modifier key)
-      const PLACEMENT = { d: 'cylinder', s: 'server', c: 'cloud', m: 'computer', p: 'phone', u: 'end-user', o: 'circle', t: 'note' }
+      const PLACEMENT = { c: 'circle', t: 'note' }
       if (PLACEMENT[key] && !e.metaKey && !e.ctrlKey) {
         dispatch({ type: 'SET_PENDING_NODE_TYPE', pendingNodeType: PLACEMENT[key] })
         return

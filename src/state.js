@@ -1,13 +1,7 @@
 export const NODE_DEFAULTS = {
-  rect:       { width: 140, height: 50  },
-  cylinder:   { width: 110, height: 60  },
-  server:     { width: 100, height: 70  },
-  cloud:      { width: 130, height: 70  },
-  computer:   { width: 100, height: 80  },
-  phone:      { width: 60,  height: 100 },
-  'end-user': { width: 70,  height: 80  },
-  circle:     { width: 80,  height: 80  },
-  note:       { width: 160, height: 100 },
+  rect:   { width: 140, height: 50  },
+  circle: { width: 80,  height: 80  },
+  note:   { width: 160, height: 100 },
 }
 
 export const DEFAULT_COLOR = '#2a2a2a'

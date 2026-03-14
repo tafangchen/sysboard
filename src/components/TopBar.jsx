@@ -5,13 +5,7 @@ export default function TopBar({ fontSize, onFontSizeChange, onToggleNotes, draw
 
       <div className="top-bar__shortcuts">
         <span><b>dbl-click</b> rect</span>
-        <span><b>D</b> cylinder</span>
-        <span><b>S</b> server</span>
-        <span><b>C</b> cloud</span>
-        <span><b>M</b> pc</span>
-        <span><b>P</b> phone</span>
-        <span><b>U</b> user</span>
-        <span><b>O</b> circle</span>
+        <span><b>C</b> circle</span>
         <span><b>T</b> note</span>
         <span className="top-bar__divider">|</span>
         <span><b>⌘⇧D</b> dup</span>
