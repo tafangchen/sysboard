@@ -33,13 +33,17 @@ function opsToPath(ops) {
 }
 
 // Returns array of { key, d, fill, stroke } objects for React rendering
+// rough.js set types:
+//   'fillPath'   — solid fill polygon (fillStyle: 'solid')
+//   'fillSketch' — hachure/cross-hatch lines
+//   'path'       — outer stroke outline
 function roughPaths(shape, color, key) {
   return shape.sets.flatMap((set, si) =>
     set.ops.length === 0 ? [] : [{
       key: `${key}-${si}`,
       d: opsToPath(set.ops),
-      fill: set.type === 'fillSketch' ? color : 'none',
-      stroke: set.type === 'fillSketch' ? color : lightenColor(color),
+      fill: set.type === 'fillPath' ? color : 'none',
+      stroke: set.type === 'path' ? lightenColor(color) : set.type === 'fillSketch' ? color : 'none',
     }]
   )
 }
